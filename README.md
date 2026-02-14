@@ -17,55 +17,46 @@ Conçue pour être **modulaire, extensible et testable**, avec une architecture 
 
 ## 📂 Architecture du projet
 
-Le projet suit une architecture **en couches** :  
+Le projet suit une architecture en couches :
+
+- controller → gestion des requêtes HTTP
+- service → logique métier
+- repository → accès aux données (JPA)
+- entity → classes mappées à la base de données
 
 
-┌─────────────┐
-│  Controller │ <-- gestion des requêtes HTTP
-└──────┬──────┘
-       │
-┌──────▼──────┐
-│   Service   │ <-- logique métier
-└──────┬──────┘
-       │
-┌──────▼──────┐
-│ Repository  │ <-- accès aux données via JPA
-└──────┬──────┘
-       │
-┌──────▼──────┐
-│   Entity    │ <-- classes mappées à la base de données
-└─────────────┘
-Chaque couche est indépendante, facilitant la maintenance et l’extension du projet.
-User
- ├─ id
- ├─ name
- └─ email
+## 🗄️ Modèle de données
 
-Resource
- ├─ id
- ├─ name
- ├─ description
- └─ active (boolean)
+### User
+- id
+- name
+- email
 
-Reservation
- ├─ id
- ├─ startTime
- ├─ endTime
- ├─ status (CREATED / CANCELLED)
- ├─ user (ManyToOne → User)
- └─ resource (ManyToOne → Resource)
- 
- Relations clés :
+### Resource
+- id
+- name
+- description
+- active
 
-Un User peut avoir plusieurs Reservations (OneToMany).
+### Reservation
+- id
+- startTime
+- endTime
+- status (CREATED, CANCELLED)
+- user (relation ManyToOne)
+- resource (relation ManyToOne)
 
-Une Resource peut être associée à plusieurs Reservations (OneToMany).
+---
 
-⚙️ Configuration et installation
-Base de données PostgreSQL
-sql:
+## ⚙️ Configuration
+
+### Base de données PostgreSQL
+
+Créer une base :
 CREATE DATABASE reservations;
-Configurer les informations de connexion dans application.properties :
+
+
+## ⚙️ Configurer les informations de connexion dans application.properties :
 spring.datasource.url=jdbc:postgresql://localhost:5432/reservations
 spring.datasource.username=<votre_user>
 spring.datasource.password=<votre_mot_de_passe>
